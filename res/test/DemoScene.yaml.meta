@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document>
+  <type>MetaFile</type>
+  <header>
+    <version>1</version>
+    <createdFor>DemoScene.yaml</createdFor>
+    <lastUpdate>2026-12-24 11:08:00 UTC</lastUpdate>
+    <metaType>Scene</metaType>
+    <fieldsCount>2</fieldsCount>
+  </header>
+  <body>
+    <fields>
+      <enabled type="MetaConfigType::Bool">true</enabled>
+      <test type="MetaConfigType::Int">7161</test>
+    </fields>
+  </body>
+</document>

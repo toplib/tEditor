@@ -1,0 +1,16 @@
+/home/toplib/tEditor/build/CMakeFiles/tEditor.dir
+/home/toplib/tEditor/build/CMakeFiles/glad_gl_core.dir
+/home/toplib/tEditor/build/CMakeFiles/imgui.dir
+/home/toplib/tEditor/build/CMakeFiles/edit_cache.dir
+/home/toplib/tEditor/build/CMakeFiles/rebuild_cache.dir
+/home/toplib/tEditor/build/_deps/glm-build/CMakeFiles/edit_cache.dir
+/home/toplib/tEditor/build/_deps/glm-build/CMakeFiles/rebuild_cache.dir
+/home/toplib/tEditor/build/_deps/glm-build/glm/CMakeFiles/glm.dir
+/home/toplib/tEditor/build/_deps/glm-build/glm/CMakeFiles/edit_cache.dir
+/home/toplib/tEditor/build/_deps/glm-build/glm/CMakeFiles/rebuild_cache.dir
+/home/toplib/tEditor/build/_deps/glfw-build/CMakeFiles/edit_cache.dir
+/home/toplib/tEditor/build/_deps/glfw-build/CMakeFiles/rebuild_cache.dir
+/home/toplib/tEditor/build/_deps/glfw-build/src/CMakeFiles/glfw.dir
+/home/toplib/tEditor/build/_deps/glfw-build/src/CMakeFiles/update_mappings.dir
+/home/toplib/tEditor/build/_deps/glfw-build/src/CMakeFiles/edit_cache.dir
+/home/toplib/tEditor/build/_deps/glfw-build/src/CMakeFiles/rebuild_cache.dir

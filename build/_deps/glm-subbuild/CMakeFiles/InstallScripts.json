@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/toplib/tEditor/build/_deps/glm-subbuild/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

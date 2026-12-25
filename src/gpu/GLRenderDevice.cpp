@@ -1,0 +1,167 @@
+#include "GLRenderDevice.h"
+#include "glad/gl.h"
+#include <cstddef>
+
+namespace lc::gpu {
+
+GlRenderDevice::GlRenderDevice() {}
+GlRenderDevice::~GlRenderDevice() {}
+
+void GlRenderDevice::setViewport(const Viewport &viewport) {
+  if (m_viewport == viewport)
+    return;
+  glViewport(viewport.x, viewport.y, viewport.width, viewport.height);
+  m_viewport = viewport;
+}
+
+void GlRenderDevice::setClearColor(const Color &color) {
+  if (m_clearColor == color)
+    return;
+  glClearColor(color.r, color.g, color.b, color.a);
+  m_clearColor = color;
+}
+
+void GlRenderDevice::clear(ClearFlags flags) {
+  glClear(static_cast<GLbitfield>(flags));
+}
+
+void GlRenderDevice::genVertexArrays(size_t n, unsigned int &vao) {
+  glGenVertexArrays(n, &vao);
+}
+
+void GlRenderDevice::bindVertexArray(unsigned int &vao) {
+  glBindVertexArray(vao);
+}
+
+void GlRenderDevice::genBuffers(size_t n, unsigned int &buf) {
+  glGenBuffers(n, &buf);
+}
+
+void GlRenderDevice::bindBuffer(BufferTarget target, unsigned int buffer) {
+  glBindBuffer(static_cast<GLenum>(target), buffer);
+}
+
+void GlRenderDevice::bufferData(BufferTarget target, size_t size,
+                                const void *data, BufferUsage usage) {
+  glBufferData(static_cast<GLenum>(target), static_cast<GLsizeiptr>(size), data,
+               static_cast<GLenum>(usage));
+}
+
+void GlRenderDevice::deleteBuffers(size_t n, unsigned int &buf) {
+  glDeleteBuffers(n, &buf);
+}
+
+void GlRenderDevice::deleteVertexArrays(size_t n, unsigned int &buf) {
+  glDeleteVertexArrays(n, &buf);
+}
+
+void GlRenderDevice::vertexAttribPointer(unsigned int index, int size,
+                                         VertexAttribType type, bool normalized,
+                                         size_t stride, const void *pointer) {
+  glVertexAttribPointer(index, size, static_cast<GLenum>(type),
+                        normalized ? GL_TRUE : GL_FALSE,
+                        static_cast<GLsizei>(stride), pointer);
+}
+
+void GlRenderDevice::enableVertexAttribArray(unsigned int index) {
+  glEnableVertexAttribArray(index);
+}
+
+unsigned int GlRenderDevice::createProgram() { return glCreateProgram(); }
+
+void GlRenderDevice::deleteProgram(unsigned int id) { glDeleteProgram(id); }
+
+void GlRenderDevice::attachShader(unsigned int program, unsigned int shader) {
+  glAttachShader(program, shader);
+}
+
+void GlRenderDevice::linkProgram(unsigned int program) {
+  glLinkProgram(program);
+}
+
+void GlRenderDevice::getProgramiv(unsigned int program, ProgramParameter pname,
+                                  int &params) {
+  glGetProgramiv(program, static_cast<GLenum>(pname), &params);
+}
+
+void GlRenderDevice::getProgramInfoLog(unsigned int program, size_t maxLength,
+                                       char *infoLog) {
+  glGetProgramInfoLog(program, static_cast<GLsizei>(maxLength), nullptr,
+                      infoLog);
+}
+
+void GlRenderDevice::genTextures(size_t n, unsigned int &textures) {
+  glGenTextures(n, &textures);
+}
+
+void GlRenderDevice::bindTexture(TextureTarget target, unsigned int &texture) {
+  glBindTexture(static_cast<GLenum>(target), texture);
+}
+
+void GlRenderDevice::setTextureParameter(TextureTarget target,
+                                         TextureParameter pname,
+                                         unsigned int param) {
+  glTexParameteri(static_cast<GLenum>(target), static_cast<GLenum>(pname),
+                  static_cast<GLint>(param));
+}
+
+void GlRenderDevice::setTextureParameter(TextureTarget target,
+                                         TextureParameter pname,
+                                         TextureWrapMode param) {
+  glTexParameteri(static_cast<GLenum>(target), static_cast<GLenum>(pname),
+                  static_cast<GLint>(param));
+}
+
+void GlRenderDevice::setTextureParameter(TextureTarget target,
+                                         TextureParameter pname,
+                                         MinFilterMode param) {
+  glTexParameteri(static_cast<GLenum>(target), static_cast<GLenum>(pname),
+                  static_cast<GLint>(param));
+}
+
+void GlRenderDevice::setTextureParameter(TextureTarget target,
+                                         TextureParameter pname,
+                                         MagFilterMode param) {
+  glTexParameteri(static_cast<GLenum>(target), static_cast<GLenum>(pname),
+                  static_cast<GLint>(param));
+}
+
+void GlRenderDevice::texImage2D(TextureTarget target, int level,
+                                TextureInternalFormat internalFormat, int width,
+                                int height, int border, PixelFormat format,
+                                PixelType type, const void *data) {
+  glTexImage2D(static_cast<GLenum>(target), level,
+               static_cast<GLint>(internalFormat), width, height, border,
+               static_cast<GLenum>(format), static_cast<GLenum>(type), data);
+}
+
+void GlRenderDevice::setActiveTexture(unsigned int slot) {
+  glActiveTexture(GL_TEXTURE0 + slot);
+}
+
+void GlRenderDevice::deleteTextures(size_t n, unsigned int &textures) {
+  glDeleteTextures(n, &textures);
+}
+
+void GlRenderDevice::generateMipmap(TextureTarget target) {
+  glGenerateMipmap(static_cast<GLenum>(target));
+}
+
+void GlRenderDevice::useProgram(unsigned int program) { glUseProgram(program); }
+
+void GlRenderDevice::drawArrays(PrimitiveType mode, int first, size_t count) {
+  glDrawArrays(static_cast<GLenum>(mode), first, static_cast<GLsizei>(count));
+}
+
+void GlRenderDevice::drawElements(PrimitiveType mode, size_t count,
+                                  IndexType type, const void *indices) {
+  glDrawElements(static_cast<GLenum>(mode), static_cast<GLsizei>(count),
+                 static_cast<GLenum>(type), indices);
+}
+
+void GlRenderDevice::invalidateState() {
+  m_viewport = {0, 0, 0, 0};
+  m_clearColor = {0, 0, 0, 0};
+}
+
+} // namespace lc::gpu

@@ -1,0 +1,142 @@
+version: 1
+parameters:
+  mutable: false
+
+nodes:
+  575e0c34-31b6-40a5-af14-ff4b1867a963:
+    name: Player Camera
+    components:
+      - 7f417e11-3666-406b-ab8b-4374f2ae45fc
+      - ca982927-380b-421f-8627-43a4a0198117
+    transform:
+      position:
+        x: 0.0
+        y: 1.0
+        z: 0.0
+      rotation:
+        w: 1.0
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      scale:
+        x: 1.0
+        y: 1.0
+        z: 1.0
+  36d90f55-9db7-4f03-924c-e79caada4161:
+    name: Player Body
+    components:
+      - 4c508701-7d2c-4bf0-9ef2-df1988043e76
+      - bf957c86-fe37-4416-a519-7d67232ca529
+      - 8912491c-23c9-405c-875f-d227d55d2392
+    transform:
+      position:
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      rotation:
+        w: 1.0
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      scale:
+        x: 1.0
+        y: 1.0
+        z: 1.0
+  658fc390-c09e-4845-b7ad-800d73dd4dee:
+    name: Plane
+    components:
+      - a21f401f-57cc-4bfb-b4be-a31991606091
+      - 50678ddc-986d-4c47-9582-7a209a2a5bdc
+    transform:
+      position:
+        x: 0.0
+        y: 0.5
+        z: 0.0
+      rotation:
+        w: 1.0
+        x: 0.0
+        y: 0.0
+        z: 0.0
+      scale:
+        x: 1.0
+        y: 1.0
+        z: 1.0
+
+
+node-declarations:
+  7f417e11-3666-406b-ab8b-4374f2ae45fc:
+    name: Camera Controller
+    path: res://scripts/PlayerCameraController.lua
+    exported:
+      sensitivity:
+        value: 0.78
+        type: float
+      playerBody:
+        value: 36d90f55-9db7-4f03-924c-e79caada4161
+        type: gameobject
+  ca982927-380b-421f-8627-43a4a0198117:
+    name: Camera
+    path: builtin://rendering/Camera
+    exported:
+      type:
+        value: perspective
+        type: enum
+      skybox:
+        value: ClearColor
+        type: enum
+      clip:
+        value:
+          from: 0.001
+          far: 1000.0
+        type: struct
+        scheme:
+          - from:
+              type: float
+          - far:
+              type: float
+  4c508701-7d2c-4bf0-9ef2-df1988043e76:
+    name: Capsule Collider
+    path: builtin://physics/CapsuleCollider
+    exported: default
+  bf957c86-fe37-4416-a519-7d67232ca529:
+    name: 3D Mesh
+    path: builtin://rendering/3DMesh
+    exported:
+      model:
+        value: builtin://assets/Capsule.lpfb
+        type: prefab
+  8912491c-23c9-405c-875f-d227d55d2392:
+    name: Player Controller
+    path: res://scripts/PlayerController.lua
+    exported:
+      speed:
+        value: 15.0
+        type: float
+      inputs:
+        value:
+          frontKey: lc::input::keyboard::W
+          backKey: lc::input::keyboard::S
+          leftKey: lc::input::keyboard::A
+          rightKey: lc::input::keyboard::D
+        type: struct
+        scheme:
+          - frontKey:
+            type: inputVariant
+          - backKey:
+            type: inputVariant
+          - leftKey:
+            type: inputVariant
+          - rightKey:
+            type: inputVariant
+  a21f401f-57cc-4bfb-b4be-a31991606091:
+    name: 3D Mesh
+    path: builtin://rendering/3DMesh
+    exported:
+      model:
+        value: builtin://assets/Plane.lpfb
+        type: prefab
+  50678ddc-986d-4c47-9582-7a209a2a5bdc:
+    name: Plane Collider
+    path: builtin://physics/PlaneCollider
+    exported: default
+
