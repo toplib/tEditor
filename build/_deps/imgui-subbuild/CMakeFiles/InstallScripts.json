@@ -1,7 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/home/toplib/tEditor/build/_deps/imgui-subbuild/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
