@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <glad/gl.h>
 #include <stdint.h>
+#include <string>
 
 namespace lc::gpu {
 
@@ -75,6 +76,14 @@ enum class ProgramParameter : uint32_t {
   GeometryVerticesOut = GL_GEOMETRY_VERTICES_OUT,
   GeometryInputType = GL_GEOMETRY_INPUT_TYPE,
   GeometryOutputType = GL_GEOMETRY_OUTPUT_TYPE,
+};
+
+enum class ShaderParameter : uint32_t {
+  ShaderType = GL_SHADER_TYPE,
+  DeleteStatus = GL_DELETE_STATUS,
+  CompileStatus = GL_COMPILE_STATUS,
+  InfoLogLength = GL_INFO_LOG_LENGTH,
+  SourceLength = GL_SHADER_SOURCE_LENGTH,
 };
 
 enum class PrimitiveType : uint32_t {
@@ -236,6 +245,22 @@ enum class PixelType : uint32_t {
   HalfFloat = GL_HALF_FLOAT,
 };
 
+enum class ShaderType : uint32_t {
+  Vertex = GL_VERTEX_SHADER,
+  Fragment = GL_FRAGMENT_SHADER,
+};
+
+inline std::string toString(ShaderType type) {
+  switch (type) {
+  case ShaderType::Vertex:
+    return "ShaderType::Vertex";
+  case ShaderType::Fragment:
+    return "ShaderType::Fragment";
+  default:
+    return "Unknown";
+  }
+}
+
 struct Viewport {
   int x = 0;
   int y = 0;
@@ -279,6 +304,14 @@ public:
   void vertexAttribPointer(unsigned int index, int size, VertexAttribType type,
                            bool normalized, size_t stride, const void *pointer);
   void enableVertexAttribArray(unsigned int index);
+
+  unsigned int createShader(const ShaderType &type);
+  void deleteShader(unsigned int shader);
+  void compileShader(unsigned int shader);
+  void shaderSource(unsigned int shader, size_t count,
+                    const std::string &source, size_t length);
+  void getShaderiv(unsigned int shader, ShaderParameter pname, int &params);
+  void getShaderInfoLog(unsigned int shader, size_t maxLength, char *infoLog);
 
   unsigned int createProgram();
   void deleteProgram(unsigned int id);

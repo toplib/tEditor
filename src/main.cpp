@@ -2,7 +2,6 @@
 #include "gpu/GLRenderDevice.h"
 #include "graphics/Shader.h"
 #include "graphics/ShaderProgram.h"
-#include "graphics/ShaderType.h"
 #include "platform/GlContext.h"
 #include "platform/GlfwContext.h"
 #include "platform/Window.h"
@@ -91,9 +90,9 @@ int main() {
 
     quad.build();
     lc::graphics::Shader vertexShader(vertexShaderSource,
-                                      lc::graphics::ShaderType::Vertex);
+                                      lc::gpu::ShaderType::Vertex);
     lc::graphics::Shader fragmentShader(fragmentShaderSource,
-                                        lc::graphics::ShaderType::Fragment);
+                                        lc::gpu::ShaderType::Fragment);
 
     lc::graphics::ShaderProgram program;
     program.attach(vertexShader);

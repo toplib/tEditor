@@ -67,6 +67,35 @@ void GlRenderDevice::enableVertexAttribArray(unsigned int index) {
   glEnableVertexAttribArray(index);
 }
 
+unsigned int GlRenderDevice::createShader(const ShaderType &type) {
+  return glCreateShader(static_cast<GLenum>(type));
+}
+
+void GlRenderDevice::deleteShader(unsigned int shader) {
+  glDeleteShader(shader);
+}
+
+void GlRenderDevice::compileShader(unsigned int shader) {
+  glCompileShader(shader);
+}
+
+void GlRenderDevice::shaderSource(GLuint shader, size_t count,
+                                  const std::string &source, size_t length) {
+  const char *str = source.c_str();
+  GLint len = static_cast<GLint>(length);
+  glShaderSource(shader, count, &str, length == 0 ? nullptr : &len);
+}
+
+void GlRenderDevice::getShaderiv(unsigned int shader, ShaderParameter pname,
+                                 int &params) {
+  glGetShaderiv(shader, static_cast<GLenum>(pname), &params);
+}
+
+void GlRenderDevice::getShaderInfoLog(unsigned int shader, size_t maxLength,
+                                      char *infoLog) {
+  glGetShaderInfoLog(shader, static_cast<GLsizei>(maxLength), nullptr, infoLog);
+}
+
 unsigned int GlRenderDevice::createProgram() { return glCreateProgram(); }
 
 void GlRenderDevice::deleteProgram(unsigned int id) { glDeleteProgram(id); }
