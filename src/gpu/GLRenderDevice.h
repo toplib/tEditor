@@ -320,6 +320,33 @@ public:
   void getProgramiv(unsigned int program, ProgramParameter pname, int &params);
   void getProgramInfoLog(unsigned int program, size_t maxLength, char *infoLog);
 
+  void programUniform1f(unsigned int program, int location, float value);
+  void programUniform1i(unsigned int program, int location, int value);
+  void programUniform1ui(unsigned int program, int location,
+                         unsigned int value);
+  void programUniform2f(unsigned int program, int location, float x, float y);
+  void programUniform3f(unsigned int program, int location, float x, float y,
+                        float z);
+  void programUniform4f(unsigned int program, int location, float x, float y,
+                        float z, float w);
+  void programUniform2i(unsigned int program, int location, int x, int y);
+  void programUniform3i(unsigned int program, int location, int x, int y,
+                        int z);
+  void programUniform4i(unsigned int program, int location, int x, int y,
+                        int z, int w);
+  void programUniform2ui(unsigned int program, int location, unsigned int x,
+                         unsigned int y);
+  void programUniform3ui(unsigned int program, int location, unsigned int x,
+                         unsigned int y, unsigned int z);
+  void programUniform4ui(unsigned int program, int location, unsigned int x,
+                         unsigned int y, unsigned int z, unsigned int w);
+  void programUniformMatrix2fv(unsigned int program, int location, int count,
+                               bool transpose, const float *value);
+  void programUniformMatrix3fv(unsigned int program, int location, int count,
+                               bool transpose, const float *value);
+  void programUniformMatrix4fv(unsigned int program, int location, int count,
+                               bool transpose, const float *value);
+
   void genTextures(size_t n, unsigned int &textures);
   void bindTexture(TextureTarget target, unsigned int &texture);
   void setTextureParameter(TextureTarget target, TextureParameter pname,

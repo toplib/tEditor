@@ -2,6 +2,7 @@
 #include "gpu/GLRenderDevice.h"
 #include "graphics/Shader.h"
 #include "graphics/ShaderProgram.h"
+#include "graphics/ShaderSpecification.h"
 #include "platform/GlContext.h"
 #include "platform/GlfwContext.h"
 #include "platform/Window.h"
@@ -97,7 +98,13 @@ int main() {
     lc::graphics::ShaderProgram program;
     program.attach(vertexShader);
     program.attach(fragmentShader);
-    program.link();
+    program.link({{
+        .name = "m_texture",
+        .type = lc::graphics::InputType::Sampler2D,
+    }});
+
+    program.setField(
+        {.name = "m_texture", .type = lc::graphics::InputType::Sampler2D}, 0u);
 
     lc::ui::ImGuiContext imGuiContext(window);
     ImGuiIO &io = ImGui::GetIO();

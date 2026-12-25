@@ -119,6 +119,92 @@ void GlRenderDevice::getProgramInfoLog(unsigned int program, size_t maxLength,
                       infoLog);
 }
 
+void GlRenderDevice::programUniform1f(unsigned int program, int location,
+                                      float value) {
+  glProgramUniform1f(program, location, value);
+}
+
+void GlRenderDevice::programUniform1i(unsigned int program, int location,
+                                      int value) {
+  glProgramUniform1i(program, location, value);
+}
+
+void GlRenderDevice::programUniform1ui(unsigned int program, int location,
+                                       unsigned int value) {
+  glProgramUniform1ui(program, location, value);
+}
+
+void GlRenderDevice::programUniform2f(unsigned int program, int location,
+                                      float x, float y) {
+  glProgramUniform2f(program, location, x, y);
+}
+
+void GlRenderDevice::programUniform3f(unsigned int program, int location,
+                                      float x, float y, float z) {
+  glProgramUniform3f(program, location, x, y, z);
+}
+
+void GlRenderDevice::programUniform4f(unsigned int program, int location,
+                                      float x, float y, float z, float w) {
+  glProgramUniform4f(program, location, x, y, z, w);
+}
+
+void GlRenderDevice::programUniform2i(unsigned int program, int location,
+                                      int x, int y) {
+  glProgramUniform2i(program, location, x, y);
+}
+
+void GlRenderDevice::programUniform3i(unsigned int program, int location,
+                                      int x, int y, int z) {
+  glProgramUniform3i(program, location, x, y, z);
+}
+
+void GlRenderDevice::programUniform4i(unsigned int program, int location,
+                                      int x, int y, int z, int w) {
+  glProgramUniform4i(program, location, x, y, z, w);
+}
+
+void GlRenderDevice::programUniform2ui(unsigned int program, int location,
+                                       unsigned int x, unsigned int y) {
+  glProgramUniform2ui(program, location, x, y);
+}
+
+void GlRenderDevice::programUniform3ui(unsigned int program, int location,
+                                       unsigned int x, unsigned int y,
+                                       unsigned int z) {
+  glProgramUniform3ui(program, location, x, y, z);
+}
+
+void GlRenderDevice::programUniform4ui(unsigned int program, int location,
+                                       unsigned int x, unsigned int y,
+                                       unsigned int z, unsigned int w) {
+  glProgramUniform4ui(program, location, x, y, z, w);
+}
+
+void GlRenderDevice::programUniformMatrix2fv(unsigned int program,
+                                             int location, int count,
+                                             bool transpose,
+                                             const float *value) {
+  glProgramUniformMatrix2fv(program, location, count,
+                            transpose ? GL_TRUE : GL_FALSE, value);
+}
+
+void GlRenderDevice::programUniformMatrix3fv(unsigned int program,
+                                             int location, int count,
+                                             bool transpose,
+                                             const float *value) {
+  glProgramUniformMatrix3fv(program, location, count,
+                            transpose ? GL_TRUE : GL_FALSE, value);
+}
+
+void GlRenderDevice::programUniformMatrix4fv(unsigned int program,
+                                             int location, int count,
+                                             bool transpose,
+                                             const float *value) {
+  glProgramUniformMatrix4fv(program, location, count,
+                            transpose ? GL_TRUE : GL_FALSE, value);
+}
+
 void GlRenderDevice::genTextures(size_t n, unsigned int &textures) {
   glGenTextures(n, &textures);
 }

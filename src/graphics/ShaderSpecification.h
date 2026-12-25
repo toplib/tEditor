@@ -2,10 +2,12 @@
 
 #include "gpu/GLRenderDevice.h"
 #include <cstdint>
-#include <functional>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <vector>
+
+#include "glm/gtc/type_ptr.hpp"
 
 namespace lc::graphics {
 enum class InputType : uint32_t {
@@ -38,78 +40,158 @@ enum class InputType : uint32_t {
   StorageBuffer = 101,
 };
 
-inline std::string toString(InputType type) {
-  switch (type) {
-  case InputType::Float:
-    return "ShaderInput::Float";
-  case InputType::Int:
-    return "ShaderInput::Int";
-  case InputType::UInt:
-    return "ShaderInput::UInt";
-  case InputType::Bool:
-    return "ShaderInput::Bool";
-
-  case InputType::Vec2:
-    return "ShaderInput::Vec2";
-  case InputType::Vec3:
-    return "ShaderInput::Vec3";
-  case InputType::Vec4:
-    return "ShaderInput::Vec4";
-  case InputType::IVec2:
-    return "ShaderInput::IVec2";
-  case InputType::IVec3:
-    return "ShaderInput::IVec3";
-  case InputType::IVec4:
-    return "ShaderInput::IVec4";
-  case InputType::UVec2:
-    return "ShaderInput::UVec2";
-  case InputType::UVec3:
-    return "ShaderInput::UVec3";
-  case InputType::UVec4:
-    return "ShaderInput::UVec4";
-
-  case InputType::Mat2:
-    return "ShaderInput::Mat2";
-  case InputType::Mat3:
-    return "ShaderInput::Mat3";
-  case InputType::Mat4:
-    return "ShaderInput::Mat4";
-
-  case InputType::Sampler2D:
-    return "ShaderInput::Sampler2D";
-  case InputType::Sampler3D:
-    return "ShaderInput::Sampler3D";
-  case InputType::SamplerCube:
-    return "ShaderInput::SamplerCube";
-  case InputType::Sampler2DArray:
-    return "ShaderInput::Sampler2DArray";
-  case InputType::Image2D:
-    return "ShaderInput::Image2D";
-
-  case InputType::UniformBuffer:
-    return "ShaderInput::UniformBuffer";
-  case InputType::StorageBuffer:
-    return "ShaderInput::StorageBuffer";
-
-  default:
-    return "Unknown";
-  }
-}
-
-struct InputId {
-  std::string name;
+struct ShaderInputDescriptor {
   uint32_t id;
+  std::string name;
+  InputType type;
 };
 
-struct ShaderInput {
-  lc::graphics::InputType type;
-  std::function<void(uint32_t, gpu::GlRenderDevice, const void *)> setter;
+using UniformSetter = void (*)(uint32_t, int32_t, gpu::GlRenderDevice &,
+                               const void *);
+inline const std::unordered_map<InputType, UniformSetter> shaderBindings =
+    {
+        {InputType::Float,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1f(p, l, *static_cast<const float *>(v));
+         }},
+        {InputType::Int,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(p, l, *static_cast<const int32_t *>(v));
+         }},
+        {InputType::UInt,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1ui(p, l, *static_cast<const uint32_t *>(v));
+         }},
+        {InputType::Bool,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(p, l,
+                                     *static_cast<const bool *>(v) ? 1 : 0);
+         }},
+        {InputType::Vec2,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::vec2 *>(v);
+           glDevice.programUniform2f(p, l, x.x, x.y);
+         }},
+        {InputType::Vec3,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::vec3 *>(v);
+           glDevice.programUniform3f(p, l, x.x, x.y, x.z);
+         }},
+        {InputType::Vec4,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::vec4 *>(v);
+           glDevice.programUniform4f(p, l, x.x, x.y, x.z, x.w);
+         }},
+        {InputType::IVec2,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::ivec2 *>(v);
+           glDevice.programUniform2i(p, l, x.x, x.y);
+         }},
+        {InputType::IVec3,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::ivec3 *>(v);
+           glDevice.programUniform3i(p, l, x.x, x.y, x.z);
+         }},
+        {InputType::IVec4,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::ivec4 *>(v);
+           glDevice.programUniform4i(p, l, x.x, x.y, x.z, x.w);
+         }},
+        {InputType::UVec2,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::uvec2 *>(v);
+           glDevice.programUniform2ui(p, l, x.x, x.y);
+         }},
+        {InputType::UVec3,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::uvec3 *>(v);
+           glDevice.programUniform3ui(p, l, x.x, x.y, x.z);
+         }},
+        {InputType::UVec4,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           auto &x = *static_cast<const glm::uvec4 *>(v);
+           glDevice.programUniform4ui(p, l, x.x, x.y, x.z, x.w);
+         }},
+        {InputType::Mat2,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniformMatrix2fv(
+               p, l, 1, false,
+               glm::value_ptr(*static_cast<const glm::mat2 *>(v)));
+         }},
+        {InputType::Mat3,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniformMatrix3fv(
+               p, l, 1, false,
+               glm::value_ptr(*static_cast<const glm::mat3 *>(v)));
+         }},
+        {InputType::Mat4,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniformMatrix4fv(
+               p, l, 1, false,
+               glm::value_ptr(*static_cast<const glm::mat4 *>(v)));
+         }},
+        {InputType::Sampler2D,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(
+               p, l, static_cast<int>(*static_cast<const uint32_t *>(v)));
+         }},
+        {InputType::Sampler3D,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(
+               p, l, static_cast<int>(*static_cast<const uint32_t *>(v)));
+         }},
+        {InputType::SamplerCube,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(
+               p, l, static_cast<int>(*static_cast<const uint32_t *>(v)));
+         }},
+        {InputType::Sampler2DArray,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(
+               p, l, static_cast<int>(*static_cast<const uint32_t *>(v)));
+         }},
+        {InputType::Image2D,
+         [](uint32_t p, int32_t l, lc::gpu::GlRenderDevice &glDevice,
+            const void *v) {
+           glDevice.programUniform1i(
+               p, l, static_cast<int>(*static_cast<const uint32_t *>(v)));
+         }},
 };
 
 struct ShaderSpecification {
-  std::unordered_map<uint32_t, ShaderInput> inputs;
-  std::vector<InputId> inputIds;
-
   // TODO: Add outputs
+  std::vector<ShaderInputDescriptor> inputs;
+
+  const ShaderInputDescriptor *find(std::string_view name) const {
+    for (const ShaderInputDescriptor &input : inputs)
+      if (input.name == name)
+        return &input;
+    return nullptr;
+  }
+};
+
+struct InputKey {
+  std::string name;
+  lc::graphics::InputType type;
 };
 } // namespace lc::graphics
