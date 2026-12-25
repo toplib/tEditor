@@ -22,10 +22,8 @@ CMakeFiles/tEditor.dir/src/graphics/ShaderLibrary.cpp.o: \
  /usr/include/bits/types.h /usr/include/bits/typesizes.h \
  /usr/include/bits/time64.h /usr/include/bits/wchar.h \
  /usr/include/bits/stdint-intn.h /usr/include/bits/stdint-uintn.h \
- /usr/include/bits/stdint-least.h \
- /home/toplib/tEditor/src/graphics/Shader.h \
- /home/toplib/tEditor/src/graphics/ShaderType.h \
- /usr/include/c++/16/string /usr/include/c++/16/bits/requires_hosted.h \
+ /usr/include/bits/stdint-least.h /usr/include/c++/16/string \
+ /usr/include/c++/16/bits/requires_hosted.h \
  /usr/include/c++/16/bits/stringfwd.h \
  /usr/include/c++/16/bits/memoryfwd.h \
  /usr/include/c++/16/bits/char_traits.h \
@@ -114,6 +112,7 @@ CMakeFiles/tEditor.dir/src/graphics/ShaderLibrary.cpp.o: \
  /usr/include/c++/16/bits/uses_allocator.h \
  /usr/include/c++/16/bits/uses_allocator_args.h /usr/include/c++/16/tuple \
  /usr/include/c++/16/bits/invoke.h /usr/include/c++/16/bits/ranges_util.h \
+ /home/toplib/tEditor/src/graphics/Shader.h \
  /home/toplib/tEditor/src/graphics/ShaderSpecification.h \
  /usr/include/c++/16/cstdint /usr/include/c++/16/functional \
  /usr/include/c++/16/bits/refwrap.h \

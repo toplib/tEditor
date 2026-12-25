@@ -439,8 +439,7 @@
 				32,
 				33,
 				34,
-				35,
-				36
+				35
 			]
 		}
 	],
@@ -615,15 +614,6 @@
 				1
 			],
 			"path" : "src/graphics/ShaderSpecification.h",
-			"sourceGroupIndex" : 1
-		},
-		{
-			"backtrace" : 1,
-			"backtraces" : 
-			[
-				1
-			],
-			"path" : "src/graphics/ShaderType.h",
 			"sourceGroupIndex" : 1
 		},
 		{

@@ -107,7 +107,6 @@ CMakeFiles/tEditor.dir/src/main.cpp.o: /home/toplib/tEditor/src/main.cpp \
  /usr/include/stdint.h /usr/include/bits/stdint-uintn.h \
  /usr/include/bits/stdint-least.h \
  /home/toplib/tEditor/src/graphics/Shader.h \
- /home/toplib/tEditor/src/graphics/ShaderType.h \
  /home/toplib/tEditor/src/graphics/ShaderProgram.h \
  /home/toplib/tEditor/src/graphics/ShaderSpecification.h \
  /usr/include/c++/16/cstdint /usr/include/c++/16/functional \

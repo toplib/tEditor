@@ -31,7 +31,6 @@
 				"/home/toplib/tEditor/src/graphics/ShaderLibrary.h",
 				"/home/toplib/tEditor/src/graphics/ShaderProgram.h",
 				"/home/toplib/tEditor/src/graphics/ShaderSpecification.h",
-				"/home/toplib/tEditor/src/graphics/ShaderType.h",
 				"/home/toplib/tEditor/src/math/Transform.h",
 				"/home/toplib/tEditor/src/parser/MetaFileParser.h",
 				"/home/toplib/tEditor/src/parser/OBJ2Mesh.h",
