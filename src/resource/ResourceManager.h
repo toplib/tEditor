@@ -4,6 +4,8 @@
 #include "resource/ResourceHandle.h"
 #include "utils/GUID.h"
 #include <filesystem>
+#include <memory>
+#include <typeindex>
 #include <unordered_map>
 
 namespace lc::resources {
@@ -17,7 +19,7 @@ struct ResourceSlot {
 class ResourceManger {
 public:
   ResourceManger();
-  ~ResourceManger();
+  ~ResourceManger() = default;
 
   template <typename T, typename... Args>
   ResourceHandle<T> request(std::filesystem::path path, Args &&...args);

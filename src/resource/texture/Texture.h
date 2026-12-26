@@ -5,7 +5,7 @@
 #include "resource/ResourceManager.h"
 #include <filesystem>
 
-namespace lc::rendering {
+namespace lc::resources {
 
 struct TextureParameters {
   std::filesystem::path path;
@@ -24,7 +24,7 @@ class Texture : public resources::Resource {
 public:
   explicit Texture(const std::filesystem::path &path,
                    const TextureParameters &parameters);
-  ~Texture();
+  ~Texture() override;
 
   Texture(const Texture &) = delete;
   Texture &operator=(const Texture &) = delete;
@@ -50,4 +50,4 @@ private:
   friend class resources::ResourceManger;
 };
 
-} // namespace lc::rendering
+} // namespace lc::resources

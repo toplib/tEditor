@@ -1,11 +1,11 @@
+#include "Texture.h"
 #include "gpu/GLRenderDevice.h"
 #include <format>
-#define STB_IMAGE_IMPLEMENTATION
-#include "Texture.h"
 #include <spdlog/spdlog.h>
+#define STB_IMAGE_IMPLEMENTATION
 #include <stb_image.h>
 
-namespace lc::rendering {
+namespace lc::resources {
 Texture::Texture(const std::filesystem::path &path,
                  const TextureParameters &parameters) {
   m_parameters = parameters;
@@ -72,4 +72,4 @@ void Texture::build() {
 
 void Texture::cleanup() { m_glDevice.deleteTextures(1, m_handle); }
 
-} // namespace lc::rendering
+} // namespace lc::resources

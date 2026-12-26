@@ -27,7 +27,7 @@ set(TEDITOR_SOURCES
     src/graphics/ShaderProgram.cpp
     src/gpu/GLRenderDevice.cpp
     src/rendering/mesh/Mesh.cpp
-    src/rendering/texturing/Texture.cpp
+    src/resource/texture/Texture.cpp
     src/graphics/ShaderLibrary.cpp
     src/resource/ResourceManager.cpp
 )

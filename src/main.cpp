@@ -7,9 +7,9 @@
 #include "platform/GlfwContext.h"
 #include "platform/Window.h"
 #include "rendering/mesh/Mesh.h"
-#include "rendering/texturing/Texture.h"
 #include "resource/ResourceHandle.h"
 #include "resource/ResourceManager.h"
+#include "resource/texture/Texture.h"
 #include "ui/ImGuiContext.h"
 #include <GLFW/glfw3.h>
 #include <array>
@@ -19,14 +19,14 @@
 #include <imgui_impl_opengl3.h>
 #include <spdlog/spdlog.h>
 
-static void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
+void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
   auto *glDevice =
       static_cast<lc::gpu::GlRenderDevice *>(glfwGetWindowUserPointer(window));
   if (glDevice)
     glDevice->setViewport({.x = 0, .y = 0, .width = width, .height = height});
 }
 
-static void processInput(GLFWwindow *window) {
+void processInput(GLFWwindow *window) {
   if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
     glfwSetWindowShouldClose(window, true);
 }
@@ -49,7 +49,7 @@ int main() {
         framebuffer_size_callback); // TODO: Move to the window class
     lc::resources::ResourceManger manager;
 
-    lc::rendering::TextureParameters parameters = {
+    lc::resources::TextureParameters parameters = {
         .path = "/home/toplib/V-Engine/res/texture.jpg",
         .width = 0,
         .height = 0,
@@ -60,11 +60,11 @@ int main() {
         .minFilterMode = lc::gpu::MinFilterMode::LinearMipmapLinear,
         .magFilterMode = lc::gpu::MagFilterMode::Linear};
 
-    lc::resources::ResourceHandle<lc::rendering::Texture> textureHandle =
-        manager.request<lc::rendering::Texture>(
+    lc::resources::ResourceHandle<lc::resources::Texture> textureHandle =
+        manager.request<lc::resources::Texture>(
             "/home/toplib/V-Engine/res/texture.jpg", parameters);
 
-    lc::rendering::Texture *texture = manager.get(textureHandle);
+    lc::resources::Texture *texture = manager.get(textureHandle);
 
     lc::rendering::Mesh quad;
 

@@ -7,7 +7,7 @@
 #include <sstream>
 #include <string>
 
-typedef struct _GUID {
+typedef struct GUID {
   unsigned long data1;
   unsigned short data2;
   unsigned short data3;

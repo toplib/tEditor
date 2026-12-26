@@ -1,14 +1,12 @@
 #pragma once
 
 #include "graphics/ShaderProgram.h"
-#include "graphics/ShaderSpecification.h"
 #include <unordered_map>
 
 namespace lc::graphics {
 
 struct ShaderProgramEntry {
   ShaderProgram shaderProgram;
-  ShaderSpecification shaderSpecification;
 };
 
 class ShaderLibrary {
