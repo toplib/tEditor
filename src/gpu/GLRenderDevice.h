@@ -1,8 +1,8 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <glad/gl.h>
-#include <stdint.h>
 #include <string>
 
 namespace lc::gpu {
@@ -278,11 +278,11 @@ struct Color {
 
   bool operator==(const Color &other) const = default;
 };
-// TODO: Split it into smaller classes!!!
+// TODO: Split this into smaller classes!!!
 class GlRenderDevice {
 public:
   explicit GlRenderDevice();
-  ~GlRenderDevice();
+  ~GlRenderDevice() = default;
 
   void setViewport(const Viewport &viewport);
   void setClearColor(const Color &color);
@@ -328,8 +328,8 @@ public:
   void programUniform2i(unsigned int program, int location, int x, int y);
   void programUniform3i(unsigned int program, int location, int x, int y,
                         int z);
-  void programUniform4i(unsigned int program, int location, int x, int y,
-                        int z, int w);
+  void programUniform4i(unsigned int program, int location, int x, int y, int z,
+                        int w);
   void programUniform2ui(unsigned int program, int location, unsigned int x,
                          unsigned int y);
   void programUniform3ui(unsigned int program, int location, unsigned int x,

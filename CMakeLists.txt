@@ -30,6 +30,7 @@ set(TEDITOR_SOURCES
     src/resource/texture/Texture.cpp
     src/graphics/ShaderLibrary.cpp
     src/resource/ResourceManager.cpp
+    src/rendering/camera/Camera.cpp
 )
 
 add_executable(tEditor ${TEDITOR_SOURCES} ${TEDITOR_HEADERS})

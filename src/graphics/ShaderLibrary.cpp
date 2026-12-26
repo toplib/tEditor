@@ -1,11 +1,10 @@
 #include "ShaderLibrary.h"
-#include <cstddef>
 #include <spdlog/spdlog.h>
 
 namespace lc::graphics {
 
-ShaderLibrary::ShaderLibrary() {}
-ShaderLibrary::~ShaderLibrary() {}
+ShaderLibrary::ShaderLibrary() = default;
+ShaderLibrary::~ShaderLibrary() = default;
 
 ShaderProgramEntry &ShaderLibrary::fetch(const size_t &id) {
   return m_programs.at(id);

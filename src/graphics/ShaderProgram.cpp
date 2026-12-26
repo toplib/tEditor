@@ -70,7 +70,7 @@ void ShaderProgram::buildSpecification(const std::vector<InputKey> &inputs) {
     specification.inputs.push_back(
         {.id = id, .name = inputKey.name, .type = inputKey.type});
   }
-  m_specification = specification;
+  m_specification = std::move(specification);
 }
 
 ShaderSpecification ShaderProgram::getSpecification() {

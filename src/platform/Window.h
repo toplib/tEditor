@@ -1,7 +1,9 @@
 #pragma once
 
 #include <GLFW/glfw3.h>
+#include <functional>
 #include <string>
+#include <utility>
 
 namespace lc::platform {
 
@@ -32,16 +34,23 @@ public:
   void setWindowOptions(WindowOptions &windowOptions);
   GLFWwindow *nativeHandle() const;
 
-  void setTitle(std::string title);
+  void setTitle(const std::string &title);
   void setWindowSize(unsigned int width, unsigned int height);
+  void getFramebufferSize(int &width, int &height) const;
   void setShow(bool show);
 
-  static void framebufferSizeCallback(GLFWwindow *window, int width,
-                                      int height);
+  template <typename F> void setFramebufferSizeCallback(F &&callback) {
+    m_framebufferSizeCallback = std::forward<F>(callback);
+    glfwSetFramebufferSizeCallback(m_handle, &Window::framebufferSizeCallback);
+  }
 
 private:
+  static void framebufferSizeCallback(GLFWwindow *handle, int width,
+                                      int height);
+
   WindowOptions m_windowOptions;
   GLFWwindow *m_handle;
+  std::function<void(int, int)> m_framebufferSizeCallback;
 };
 
 } // namespace lc::platform

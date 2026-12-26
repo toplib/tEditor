@@ -3,9 +3,12 @@
 #include "graphics/Shader.h"
 #include "graphics/ShaderProgram.h"
 #include "graphics/ShaderSpecification.h"
+#include "math/Transform.h"
 #include "platform/GlContext.h"
 #include "platform/GlfwContext.h"
 #include "platform/Window.h"
+#include "rendering/camera/Camera.h"
+#include "rendering/camera/CameraViewProjection.h"
 #include "rendering/mesh/Mesh.h"
 #include "resource/ResourceHandle.h"
 #include "resource/ResourceManager.h"
@@ -14,17 +17,11 @@
 #include <GLFW/glfw3.h>
 #include <array>
 #include <filesystem>
+#include <glm/gtc/matrix_transform.hpp>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 #include <spdlog/spdlog.h>
-
-void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
-  auto *glDevice =
-      static_cast<lc::gpu::GlRenderDevice *>(glfwGetWindowUserPointer(window));
-  if (glDevice)
-    glDevice->setViewport({.x = 0, .y = 0, .width = width, .height = height});
-}
 
 void processInput(GLFWwindow *window) {
   if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
@@ -42,11 +39,20 @@ int main() {
     window.makeContextCurrent();
     lc::platform::GlContext glContext;
     lc::gpu::GlRenderDevice glDevice;
-    glDevice.setViewport({.x = 0, .y = 0, .width = 800, .height = 600});
-    glfwSetWindowUserPointer(window.nativeHandle(), &glDevice);
-    glfwSetFramebufferSizeCallback(
-        window.nativeHandle(),
-        framebuffer_size_callback); // TODO: Move to the window class
+    int framebufferWidth = 0;
+    int framebufferHeight = 0;
+    window.getFramebufferSize(framebufferWidth, framebufferHeight);
+    glDevice.setViewport({.x = 0,
+                          .y = 0,
+                          .width = framebufferWidth,
+                          .height = framebufferHeight});
+    window.setFramebufferSizeCallback(
+        [glDevice = &glDevice, &framebufferWidth,
+         &framebufferHeight](int width, int height) {
+          framebufferWidth = width;
+          framebufferHeight = height;
+          glDevice->setViewport({.width = width, .height = height});
+        });
     lc::resources::ResourceManger manager;
 
     lc::resources::TextureParameters parameters = {
@@ -76,6 +82,18 @@ int main() {
 
     quad.build();
 
+    lc::rendering::CameraState cameraState = {
+        .transform =
+            lc::math::Transform{
+                .position = {0.0f, 0.0f, 5.0f},
+                .rotation = {1.0f, 0.0f, 0.0f, 0.0f},
+                .scale = {1.0f, 1.0f, 1.0f},
+            },
+        .projection{}};
+    lc::rendering::Camera camera(cameraState);
+
+    const glm::mat4 modelMatrix = glm::scale(glm::mat4(1.0f), glm::vec3(2.0f));
+
     lc::graphics::Shader vertexShader(std::string(vertexShaderSource),
                                       lc::gpu::ShaderType::Vertex);
     lc::graphics::Shader fragmentShader(std::string(fragmentShaderSource),
@@ -85,9 +103,17 @@ int main() {
     program.attach(vertexShader);
     program.attach(fragmentShader);
     program.link({{
-        .name = "m_texture",
-        .type = lc::graphics::InputType::Sampler2D,
-    }});
+                      .name = "m_texture",
+                      .type = lc::graphics::InputType::Sampler2D,
+                  },
+                  {
+                      .name = "uViewProjection",
+                      .type = lc::graphics::InputType::Mat4,
+                  },
+                  {
+                      .name = "uModel",
+                      .type = lc::graphics::InputType::Mat4,
+                  }});
 
     program.setField(
         {.name = "m_texture", .type = lc::graphics::InputType::Sampler2D}, 0u);
@@ -112,6 +138,16 @@ int main() {
       texture->bind();
       program.bind();
       quad.bind();
+      program.setField(
+          {.name = "uViewProjection", .type = lc::graphics::InputType::Mat4},
+          lc::rendering::getViewProjection(
+              camera.getState(), framebufferHeight > 0
+                                     ? static_cast<float>(framebufferWidth) /
+                                           static_cast<float>(framebufferHeight)
+                                     : 1.0f));
+      program.setField(
+          {.name = "uModel", .type = lc::graphics::InputType::Mat4},
+          modelMatrix);
       glDevice.drawElements(lc::gpu::PrimitiveType::Triangles, 6,
                             lc::gpu::IndexType::UnsignedInt, nullptr);
       texture->unbind();

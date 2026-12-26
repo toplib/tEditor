@@ -26,6 +26,15 @@ Window::Window(const WindowOptions &options) {
   } else {
     glfwHideWindow(m_handle);
   }
+  glfwSetWindowUserPointer(m_handle, this);
+}
+
+void Window::framebufferSizeCallback(GLFWwindow *handle, int width,
+                                     int height) {
+  auto *window = static_cast<Window *>(glfwGetWindowUserPointer(handle));
+  if (window && window->m_framebufferSizeCallback) {
+    window->m_framebufferSizeCallback(width, height);
+  }
 }
 
 Window::~Window() {
@@ -56,7 +65,7 @@ void Window::setWindowOptions(WindowOptions &windowOptions) {
 }
 WindowOptions &Window::getWindowOptions() { return m_windowOptions; }
 
-void Window::setTitle(std::string title) {
+void Window::setTitle(const std::string &title) {
   m_windowOptions.title = title;
   glfwSetWindowTitle(m_handle, title.c_str());
 }
@@ -66,6 +75,10 @@ void Window::setWindowSize(unsigned int width, unsigned int height) {
   m_windowOptions.height = height;
 
   glfwSetWindowSize(m_handle, width, height);
+}
+
+void Window::getFramebufferSize(int &width, int &height) const {
+  glfwGetFramebufferSize(m_handle, &width, &height);
 }
 
 void Window::setShow(bool show) {

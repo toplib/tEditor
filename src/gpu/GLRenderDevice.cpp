@@ -5,7 +5,6 @@
 namespace lc::gpu {
 
 GlRenderDevice::GlRenderDevice() = default;
-GlRenderDevice::~GlRenderDevice() = default;
 
 void GlRenderDevice::setViewport(const Viewport &viewport) {
   if (m_viewport == viewport)
@@ -149,18 +148,18 @@ void GlRenderDevice::programUniform4f(unsigned int program, int location,
   glProgramUniform4f(program, location, x, y, z, w);
 }
 
-void GlRenderDevice::programUniform2i(unsigned int program, int location,
-                                      int x, int y) {
+void GlRenderDevice::programUniform2i(unsigned int program, int location, int x,
+                                      int y) {
   glProgramUniform2i(program, location, x, y);
 }
 
-void GlRenderDevice::programUniform3i(unsigned int program, int location,
-                                      int x, int y, int z) {
+void GlRenderDevice::programUniform3i(unsigned int program, int location, int x,
+                                      int y, int z) {
   glProgramUniform3i(program, location, x, y, z);
 }
 
-void GlRenderDevice::programUniform4i(unsigned int program, int location,
-                                      int x, int y, int z, int w) {
+void GlRenderDevice::programUniform4i(unsigned int program, int location, int x,
+                                      int y, int z, int w) {
   glProgramUniform4i(program, location, x, y, z, w);
 }
 
@@ -181,25 +180,22 @@ void GlRenderDevice::programUniform4ui(unsigned int program, int location,
   glProgramUniform4ui(program, location, x, y, z, w);
 }
 
-void GlRenderDevice::programUniformMatrix2fv(unsigned int program,
-                                             int location, int count,
-                                             bool transpose,
+void GlRenderDevice::programUniformMatrix2fv(unsigned int program, int location,
+                                             int count, bool transpose,
                                              const float *value) {
   glProgramUniformMatrix2fv(program, location, count,
                             transpose ? GL_TRUE : GL_FALSE, value);
 }
 
-void GlRenderDevice::programUniformMatrix3fv(unsigned int program,
-                                             int location, int count,
-                                             bool transpose,
+void GlRenderDevice::programUniformMatrix3fv(unsigned int program, int location,
+                                             int count, bool transpose,
                                              const float *value) {
   glProgramUniformMatrix3fv(program, location, count,
                             transpose ? GL_TRUE : GL_FALSE, value);
 }
 
-void GlRenderDevice::programUniformMatrix4fv(unsigned int program,
-                                             int location, int count,
-                                             bool transpose,
+void GlRenderDevice::programUniformMatrix4fv(unsigned int program, int location,
+                                             int count, bool transpose,
                                              const float *value) {
   glProgramUniformMatrix4fv(program, location, count,
                             transpose ? GL_TRUE : GL_FALSE, value);
