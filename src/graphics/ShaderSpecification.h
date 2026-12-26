@@ -182,7 +182,7 @@ struct ShaderSpecification {
   // TODO: Add outputs
   std::vector<ShaderInputDescriptor> inputs;
 
-  const ShaderInputDescriptor *find(std::string_view name) const {
+  [[nodiscard]] const ShaderInputDescriptor *find(std::string_view name) const {
     for (const ShaderInputDescriptor &input : inputs)
       if (input.name == name)
         return &input;

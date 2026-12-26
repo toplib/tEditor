@@ -11,25 +11,22 @@
 #include "resource/ResourceHandle.h"
 #include "resource/ResourceManager.h"
 #include "ui/ImGuiContext.h"
-#include "utils/FileSystemUtils.h"
-#include <AL/al.h>
 #include <GLFW/glfw3.h>
+#include <array>
 #include <filesystem>
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
 #include <spdlog/spdlog.h>
-#include <stb_image.h>
-#include <stdexcept>
 
-void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
+static void framebuffer_size_callback(GLFWwindow *window, int width, int height) {
   auto *glDevice =
       static_cast<lc::gpu::GlRenderDevice *>(glfwGetWindowUserPointer(window));
   if (glDevice)
     glDevice->setViewport({.x = 0, .y = 0, .width = width, .height = height});
 }
 
-void processInput(GLFWwindow *window) {
+static void processInput(GLFWwindow *window) {
   if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
     glfwSetWindowShouldClose(window, true);
 }
@@ -50,18 +47,6 @@ int main() {
     glfwSetFramebufferSizeCallback(
         window.nativeHandle(),
         framebuffer_size_callback); // TODO: Move to the window class
-
-    try {
-
-      std::string vertexShaderSource = lc::utils::readFile(
-          std::filesystem::current_path() / "res" / "vs.glsl");
-      std::string fragmentShaderSource = lc::utils::readFile(
-          std::filesystem::current_path() / "res" / "vs.glsl");
-    } catch (const std::runtime_error &error) {
-      spdlog::error("Failed to load vs_source and fs_source: {}. But it's okay "
-                    "because they're useless for now",
-                    error.what());
-    }
     lc::resources::ResourceManger manager;
 
     lc::rendering::TextureParameters parameters = {
@@ -139,9 +124,9 @@ int main() {
         ImGui::Text("Hello, world %d", 123);
         if (ImGui::Button("Save"))
           spdlog::info("Save");
-        static char buf[512] = "";
+        static std::array<char, 512> buf{};
         float f = 0;
-        ImGui::InputText("string", buf, IM_COUNTOF(buf));
+        ImGui::InputText("string", buf.data(), buf.size());
         ImGui::SliderFloat("float", &f, 0.0f, 1.0f);
       }
       ImGui::End();

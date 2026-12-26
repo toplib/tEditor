@@ -4,8 +4,8 @@
 
 namespace lc::gpu {
 
-GlRenderDevice::GlRenderDevice() {}
-GlRenderDevice::~GlRenderDevice() {}
+GlRenderDevice::GlRenderDevice() = default;
+GlRenderDevice::~GlRenderDevice() = default;
 
 void GlRenderDevice::setViewport(const Viewport &viewport) {
   if (m_viewport == viewport)

@@ -23,7 +23,7 @@ public:
   void bind();
   void unbind();
 
-  unsigned int getNativeHandle();
+  unsigned int getNativeHandle() const;
 
   template <typename T> void setField(const InputKey &input, const T &value) {
     const ShaderInputDescriptor *descriptor = m_specification.find(input.name);

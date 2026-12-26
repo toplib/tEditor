@@ -3,7 +3,6 @@
 #include "gpu/GLRenderDevice.h"
 #include "graphics/ShaderSpecification.h"
 #include <GLFW/glfw3.h>
-#include <cstdint>
 #include <spdlog/spdlog.h>
 #include <stdexcept>
 #include <vector>
@@ -62,7 +61,7 @@ void ShaderProgram::bind() { m_glDevice.useProgram(m_handle); }
 
 void ShaderProgram::unbind() { m_glDevice.useProgram(0); }
 
-unsigned int ShaderProgram::getNativeHandle() { return m_handle; }
+unsigned int ShaderProgram::getNativeHandle() const { return m_handle; }
 
 void ShaderProgram::buildSpecification(const std::vector<InputKey> &inputs) {
   ShaderSpecification specification = {};

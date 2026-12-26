@@ -267,23 +267,18 @@ struct Viewport {
   int width = 0;
   int height = 0;
 
-  bool operator==(const Viewport &other) const {
-    return x == other.x && y == other.y && width == other.width &&
-           height == other.height;
-  }
+  bool operator==(const Viewport &other) const = default;
 };
 
 struct Color {
-  float r;
-  float g;
-  float b;
+  float r{};
+  float g{};
+  float b{};
   float a = 1.0f;
 
-  bool operator==(const Color &other) const {
-    return r == other.r && g == other.g && b == other.b && a == other.a;
-  }
+  bool operator==(const Color &other) const = default;
 };
-
+// TODO: Split it into smaller classes!!!
 class GlRenderDevice {
 public:
   explicit GlRenderDevice();
@@ -291,9 +286,10 @@ public:
 
   void setViewport(const Viewport &viewport);
   void setClearColor(const Color &color);
-  void clear(ClearFlags flags);
 
-  void genVertexArrays(size_t n, unsigned int &vao);
+  static void clear(ClearFlags flags);
+
+  static void genVertexArrays(size_t n, unsigned int &vao);
   void bindVertexArray(unsigned int &vao);
   void genBuffers(size_t n, unsigned int &buf);
   void bindBuffer(BufferTarget target, unsigned int buffer);
