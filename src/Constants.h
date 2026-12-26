@@ -1,6 +1,6 @@
 #pragma once
 
-#include <string>
+#include <string_view>
 
 #define LC_TEDITOR_VERSION_STRING "0.0.1"
 #define LC_TEDITOR_VERSION_MAJOR 0
@@ -11,7 +11,7 @@
 
 #define LC_TEDITOR_META_FILE_EXTENSION ".meta"
 
-const std::string fragmentShaderSource = R"(
+inline constexpr std::string_view fragmentShaderSource = R"(
 #version 330 core
 out vec4 FragColor;
 
@@ -28,7 +28,7 @@ void main()
 }
     )";
 
-const std::string vertexShaderSource = R"(
+inline constexpr std::string_view vertexShaderSource = R"(
 #version 330 core
 layout (location = 0) in vec3 aPos;
 layout (location = 1) in vec2 aTexCoord;

@@ -75,9 +75,10 @@ int main() {
                   {0, 1, 2, 2, 3, 0}});
 
     quad.build();
-    lc::graphics::Shader vertexShader(vertexShaderSource,
+
+    lc::graphics::Shader vertexShader(std::string(vertexShaderSource),
                                       lc::gpu::ShaderType::Vertex);
-    lc::graphics::Shader fragmentShader(fragmentShaderSource,
+    lc::graphics::Shader fragmentShader(std::string(fragmentShaderSource),
                                         lc::gpu::ShaderType::Fragment);
 
     lc::graphics::ShaderProgram program;
